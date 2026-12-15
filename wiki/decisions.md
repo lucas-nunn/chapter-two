@@ -105,3 +105,17 @@
 - Pages must be switched on once in repo Settings → Pages → main /docs (no gh CLI here to do it).
 - Expected URL: https://lucas-nunn.github.io/chapter-two/ (all asset paths are relative, so the /chapter-two/ prefix is fine).
 - Preview config (.claude/launch.json) now serves docs/.
+
+## Round 13 (2026-12-15) — mobile nav (user: remove pause/sound on mobile; nicer section navigation)
+- ≤40rem: .bar__controls hidden (user decision). Film still muted-autoplays; reduced-motion/Save-Data users still get poster.
+  TRADE-OFF: no pause control on phones conflicts with WCAG 2.2.2 (Pause, Stop, Hide). User-accepted; revisit if accessibility audit matters.
+- Nav style chosen by user: BOTTOM TAB BAR (over one-row top bar / menu overlay). Thumb-zone reachability.
+  - .bar__nav becomes position:fixed bottom grid of 3, 52px tall links (≥44px target), brown dividers, safe-area padding
+    (viewport-fit=cover added to all pages' viewport meta).
+  - body padding-bottom = bar height; hero min-height reduced by bar; "Visit ↓" cue hidden on phones; scroll-margin 4.5rem.
+  - Removed the ≤22.5rem rule that hid the "Chapter One" name (top bar now has room).
+- Active section (all widths): IntersectionObserver band rootMargin '-45% 0 -50% 0' sets aria-current="location" on the nav link.
+  Phones: copper 2px marker on top edge of the active tab. Desktop: active link in full paper color.
+  Legal pages' nav links are index.html#… → script finds no in-page sections → no-op.
+- Versions: style.css?v=4, main.js?v=4.
+- Verified: 375/320 no overflow, tabs 52px, tap Latest → scrolls + marks Latest, bottom → Shop; 1280 desktop unchanged; legal page no console errors.

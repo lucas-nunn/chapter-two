@@ -63,6 +63,27 @@
     { rootMargin: '-80px 0px 0px 0px' }).observe(hero);
 })();
 
+// Nav: mark the section currently in the middle of the screen (aria-current="location").
+(() => {
+  const links = [...document.querySelectorAll('.bar__nav a[href^="#"]')];
+  const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const sections = [...byId.keys()].map(id => document.getElementById(id)).filter(Boolean);
+  if (!sections.length) return;
+
+  const visible = new Set();
+  const render = () => {
+    const current = sections.find(s => visible.has(s.id));   // first visible one in page order
+    links.forEach(a => a.removeAttribute('aria-current'));
+    if (current) byId.get(current.id).setAttribute('aria-current', 'location');
+  };
+  // A section counts as "current" when it crosses a thin band just above the middle of the screen.
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id));
+    render();
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => io.observe(s));
+})();
+
 // Stay-informed form — STUB. Validates the email and shows a message; sends nothing.
 // To go live: set the form's action to the newsletter service's endpoint and delete the preventDefault below.
 (() => {
