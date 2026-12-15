@@ -124,3 +124,14 @@
 - ≤40rem: .notify__row flex-direction column, gap 0.5rem, row border removed; input gets own brown border (copper on focus);
   button full-width, 52px tall. Desktop unchanged (input + button joined in one row).
 - style.css?v=5. Verified 375px: input 335px wide (was ~225), button below, no overflow; 1280 desktop still a row.
+
+## Round 15 (2026-12-15) — mobile jank when address bar hides/shows (user report, real phone)
+- Likely cause: .film was position:fixed; inset:0 → its height tracked the DYNAMIC viewport, so while the browser toolbar
+  animated, the full-screen video re-scaled every frame (object-fit: cover) and the page repainted under the bottom bar.
+- Fix: .film height 100lvh (fallback 100vh), top/left 0 → constant size, toolbar just reveals/covers more of it.
+  Bottom tab bar gets transform: translateZ(0) (own compositor layer) to keep it steady during toolbar animation.
+- Hero already used svh (stable) — unchanged.
+- NOT verifiable in the desktop preview (no real toolbar animation). Needs on-device check (iOS Safari + Android Chrome).
+- If still janky: next options = move .bar__nav out of the fixed header into its own top-level element (avoid nested fixed),
+  or drop translucency on the bar.
+- style.css?v=6.

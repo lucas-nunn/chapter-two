@@ -60,7 +60,12 @@ p { margin: 0; }
 :focus-visible { outline: 2px solid var(--crema); outline-offset: 3px; }
 
 /* ---------- Background film ---------- */
-.film { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+/* Sized to the LARGE viewport (lvh), not the live one: when a phone's address bar slides away the visible
+   area grows, and a film sized to it would rescale every frame (visible jump). lvh never changes. */
+.film {
+  position: fixed; top: 0; left: 0; z-index: -1; overflow: hidden;
+  width: 100%; height: 100vh; height: 100lvh;
+}
 .film__video {
   width: 100%; height: 100%;
   object-fit: cover;
@@ -267,6 +272,7 @@ section[id] { scroll-margin-top: 6rem; }   /* anchor jumps land below the fixed 
     background: rgba(13,11,9,.96);
     border-top: 1px solid var(--brown);
     padding-bottom: env(safe-area-inset-bottom);          /* iPhone home-indicator area */
+    transform: translateZ(0);                              /* own compositor layer: stays put while the browser UI animates */
   }
   .bar__nav a {
     position: relative;
