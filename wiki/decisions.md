@@ -119,3 +119,8 @@
   Legal pages' nav links are index.html#… → script finds no in-page sections → no-op.
 - Versions: style.css?v=4, main.js?v=4.
 - Verified: 375/320 no overflow, tabs 52px, tap Latest → scrolls + marks Latest, bottom → Shop; 1280 desktop unchanged; legal page no console errors.
+
+## Round 14 (2026-12-15) — signup on mobile (user: separate Notify me from input so input is wider)
+- ≤40rem: .notify__row flex-direction column, gap 0.5rem, row border removed; input gets own brown border (copper on focus);
+  button full-width, 52px tall. Desktop unchanged (input + button joined in one row).
+- style.css?v=5. Verified 375px: input 335px wide (was ~225), button below, no overflow; 1280 desktop still a row.

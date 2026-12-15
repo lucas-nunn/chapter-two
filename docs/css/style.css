@@ -285,6 +285,12 @@ section[id] { scroll-margin-top: 6rem; }   /* anchor jumps land below the fixed 
   .hero { padding-bottom: 2rem; min-height: calc(100svh - 3.25rem - env(safe-area-inset-bottom)); }
   .hero__cue { display: none; }                               /* the tab bar does this job on phones */
   section[id] { scroll-margin-top: 4.5rem; }
+
+  /* Signup: button on its own row so the email field gets the full width */
+  .notify__row { flex-direction: column; gap: 0.5rem; border: 0; }
+  .notify__row input { border: 1px solid var(--brown); }
+  .notify__row input:focus { border-color: var(--crema); }
+  .notify__row button { min-height: 3.25rem; }
 }
 
 /* ---------- Motion preferences (WCAG 2.3.3) ---------- */
