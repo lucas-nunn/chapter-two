@@ -169,6 +169,27 @@ section[id] { scroll-margin-top: 6rem; }   /* anchor jumps land below the fixed 
   transition: transform .6s ease, filter .6s ease;
 }
 .post a:hover img, .post a:focus-visible img { transform: scale(1.03); filter: saturate(1); }
+/* Phones: tiles too small to read in 3 columns → one swipeable row.
+   Each tile ~80% wide so the next one peeks in (signals "swipe for more"); snaps to tile edges;
+   row bleeds to the screen edges but first tile still lines up with the page margin. */
+@media (max-width: 40rem) {
+  .posts {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 80%;
+    gap: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    margin-inline: calc(var(--pad) * -1);
+    padding-inline: var(--pad);
+    scroll-padding-inline: var(--pad);
+    scrollbar-width: none;
+  }
+  .posts::-webkit-scrollbar { display: none; }
+  .post { scroll-snap-align: start; }
+  .post a:hover img { transform: none; }      /* no zoom on touch */
+}
 @media (prefers-reduced-motion: reduce) { .post img { transition: none; } }
 
 /* Stay informed (shop signup) */

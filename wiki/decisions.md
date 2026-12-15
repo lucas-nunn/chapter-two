@@ -85,3 +85,11 @@
 - Cache-busting: css/js links now ?v=2 on all pages. BUMP ?v= whenever style.css or main.js changes
   (the preview browser served stale CSS during this fix — same would hit returning visitors).
 - Verified 320px + 375px: all signup elements at 20px/right-edge, scrollWidth == viewport.
+
+## Round 10 (2026-12-15) — Latest on mobile (user: "latest photo section is not mobile responsive")
+- Problem: 3 fixed columns → 109px tiles at 375px; text on the appeal graphics unreadable.
+- Fix (≤40rem): one horizontal scroll-snap row. grid-auto-flow column, tiles 80% wide (next tile peeks = swipe cue),
+  scroll-snap x mandatory, row bleeds to screen edges via negative margin = --pad, scroll-padding keeps snap aligned to page margin.
+  Scrollbar hidden; hover zoom disabled on touch. Desktop unchanged (3-col grid).
+- CSS version bumped to ?v=3 (rule: bump on every style.css/main.js change).
+- Verified: 375px tiles 268px, last tile ends at right margin when scrolled; 320px no page overflow; desktop 3 cols.
