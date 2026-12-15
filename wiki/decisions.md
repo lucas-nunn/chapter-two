@@ -75,3 +75,13 @@
 - .gitignore: /video/ (raw 42 MB YouTube download, NOT in repo), .claude/, .DS_Store. Gotcha: plain `video/` also ignored site/assets/video/ — must be anchored.
 - README.md added (run locally, layout, before-launch checklist).
 - gh CLI not installed.
+
+## Round 9 (2026-12-15) — narrow-screen fix (user: "small padding misalignment in stay informed on narrow screen")
+- Cause: .notify grid minmax(18rem,1fr) → 288px column > content width under ~330px viewport; email <input> intrinsic
+  ~20ch min width pushed .notify__row past the right padding → sideways scroll, row/fine print misaligned.
+- Fix: minmax(min(18rem,100%),1fr) (also on .visit); .notify__form grid-template-columns minmax(0,1fr); input width:100%.
+- Also at ≤22.5rem (360px): bar hides "Chapter One" text visually (kept for screen readers), compact buttons → bar 2 rows not 3.
+- Placeholder "you@example.com" → "you@mail.de" (fits at 320px).
+- Cache-busting: css/js links now ?v=2 on all pages. BUMP ?v= whenever style.css or main.js changes
+  (the preview browser served stale CSS during this fix — same would hit returning visitors).
+- Verified 320px + 375px: all signup elements at 20px/right-edge, scrollWidth == viewport.

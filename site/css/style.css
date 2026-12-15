@@ -143,7 +143,7 @@ section[id] { scroll-margin-top: 6rem; }   /* anchor jumps land below the fixed 
 /* Visit */
 .visit {
   display: grid; gap: var(--gap);
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
   align-items: start;
 }
 .visit__col { display: grid; gap: 0.9rem; align-content: start; }
@@ -174,15 +174,15 @@ section[id] { scroll-margin-top: 6rem; }   /* anchor jumps land below the fixed 
 /* Stay informed (shop signup) */
 .notify {
   display: grid; gap: var(--gap) calc(var(--gap) * 2);
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));   /* never wider than the screen */
   align-items: end;
 }
 .notify h2 { font-size: clamp(2.25rem, 6vw, 4.5rem); margin: 0.75rem 0 1rem; }
-.notify__form { display: grid; gap: 0.6rem; }
+.notify__form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
 .notify__row { display: flex; border: 1px solid var(--brown); }
 .notify__row:focus-within { border-color: var(--crema); }
 .notify__row input {
-  flex: 1; min-width: 0;
+  flex: 1; min-width: 0; width: 100%;   /* drop the input's built-in ~20-character minimum width */
   font: 1rem/1 var(--mono); color: var(--paper);
   background: transparent; border: 0; padding: 1rem;
 }
@@ -236,6 +236,11 @@ section[id] { scroll-margin-top: 6rem; }   /* anchor jumps land below the fixed 
   .bar { flex-wrap: wrap; }
   .bar__nav { margin-left: 0; order: 3; width: 100%; }
   .bar__controls { margin-left: auto; }
+}
+
+@media (max-width: 22.5rem) {
+  .bar__mark span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .ctl { padding: 0.45rem 0.55rem; letter-spacing: 0.06em; }
 }
 
 /* ---------- Motion preferences (WCAG 2.3.3) ---------- */
