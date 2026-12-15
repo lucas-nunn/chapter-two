@@ -188,3 +188,18 @@
 - Tooling: zsh doesn't word-split $VAR in for-loops (write lists inline). This ffmpeg has no drawtext (no freetype) → contact sheets unlabelled,
   read by position. Captions via same-origin fetch('/p/<ID>/') + og:description.
 - style.css?v=11. Verified 1280 (6 tiles 381px, 2 rows) and 390 phone (swipe, 280px tiles, Shop highlighted, no overflow).
+
+## Round 21 (2026-12-15) — 12 shop photos, 7–12 behind "Load more" (user)
+- Added beans-7..12 (all "bag in front of sign", first slide via /media/?size=l), captions read from bag labels:
+  7 DAK · Ethiopia, Apricotini (DdT8f53DfXH) · 8 Tim Wendelboe · Kenya, Kapsokisio (DdT7tIEtiPw) · 9 Tim Wendelboe · Ethiopia, Echemo (DcVY3WzjZu8)
+  10 Moby Dick · Ethiopia, Alo Safo (DcTISe9jZi1) · 11 Untitled · Colombia, Pink Bourbon (DbvFEtCjQpC) · 12 Replica · Rwanda, Shyira (DY9sCpaDfpP)
+- Mechanism (progressive enhancement):
+  - inline <script> in <head> adds html.js BEFORE the stylesheet (no flash of hidden tiles).
+  - .js .posts--shop:not(.is-expanded) .is-extra { display:none } ; .more button shown only with .js.
+  - Click: ul gets .is-expanded, aria-expanded=true, button wrapper hidden, focus moves to first new tile link
+    (phones: swipe row scrolls to it). Hidden tiles are loading="lazy" + display:none → not downloaded until revealed.
+  - No JS: all 12 show, no button.
+- Phones: button full-width, 52px. Desktop hover border copper (inside the hover:hover block).
+- Versions: style.css?v=12, main.js?v=12.
+- Verified: 1280 → 6 visible, click → 12 visible + all loaded, focus on DAK tile, button gone; 390 phone same, row scrolled to tile 7,
+  no page overflow; JS-off simulation → 12 visible, button display none.

@@ -119,6 +119,22 @@
   wake();
 })();
 
+// Shop photos: "Load more" reveals tiles 7+ and moves focus to the first new one
+// (keeps keyboard/screen-reader users in place; on phones it also scrolls the swipe row to it).
+(() => {
+  const btn = document.getElementById('shop-more');
+  const list = document.getElementById('shop-photos');
+  if (!btn || !list) return;
+  if (!list.querySelector('.is-extra')) { btn.closest('.more').hidden = true; return; }
+  btn.addEventListener('click', () => {
+    list.classList.add('is-expanded');
+    btn.setAttribute('aria-expanded', 'true');
+    btn.closest('.more').hidden = true;
+    const first = list.querySelector('.is-extra a');
+    if (first) first.focus();
+  });
+})();
+
 // Stay-caffeinated form — STUB. Validates the email and shows a message; sends nothing.
 // To go live: set the form's action to the newsletter service's endpoint and delete the preventDefault below.
 (() => {
