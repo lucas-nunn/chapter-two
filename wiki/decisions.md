@@ -135,3 +135,10 @@
 - If still janky: next options = move .bar__nav out of the fixed header into its own top-level element (avoid nested fixed),
   or drop translucency on the bar.
 - style.css?v=6.
+
+## Round 16 (2026-12-15) — tapped tab stayed lit (user report, real phone)
+- Cause: sticky :hover on touch devices — the last tapped element keeps :hover, overriding the scroll-driven aria-current state.
+- Fix: ALL :hover rules moved into one @media (hover: hover) block (mouse/trackpad only). Rule going forward: never write a
+  bare :hover; add it inside that block. .post focus-visible zoom kept outside (keyboard).
+- Verified in touch emulation (hover:none): tap Latest → scroll to Shop → only Shop lit; scroll to Visit → only Visit lit.
+- style.css?v=7.

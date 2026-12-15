@@ -56,7 +56,6 @@ p { margin: 0; }
   border-bottom: 1px solid var(--crema);
   padding-bottom: 1px;
 }
-.link:hover { color: var(--crema); }
 :focus-visible { outline: 2px solid var(--crema); outline-offset: 3px; }
 
 /* ---------- Background film ---------- */
@@ -95,7 +94,6 @@ p { margin: 0; }
 .bar__mark img { height: 2.2rem; width: auto; display: block; }
 .bar__nav { display: flex; gap: var(--gap); margin-left: auto; }
 .bar__nav a { text-decoration: none; color: var(--paper-dim); }
-.bar__nav a:hover { color: var(--paper); }
 .bar__nav a[aria-current] { color: var(--paper); }
 .bar__controls { display: flex; gap: 0.5rem; }
 .ctl {
@@ -104,7 +102,6 @@ p { margin: 0; }
   border: 1px solid var(--brown); border-radius: 0;
   padding: 0.5rem 0.7rem; cursor: pointer;
 }
-.ctl:hover { border-color: var(--crema); }
 .ctl[aria-pressed="true"] { border-color: var(--crema); }
 
 /* ---------- Hero ---------- */
@@ -174,7 +171,7 @@ section[id] { scroll-margin-top: 6rem; }   /* anchor jumps land below the fixed 
   filter: saturate(0.85);
   transition: transform .6s ease, filter .6s ease;
 }
-.post a:hover img, .post a:focus-visible img { transform: scale(1.03); filter: saturate(1); }
+.post a:focus-visible img { transform: scale(1.03); filter: saturate(1); }
 /* Phones: tiles too small to read in 3 columns → one swipeable row.
    Each tile ~80% wide so the next one peeks in (signals "swipe for more"); snaps to tile edges;
    row bleeds to the screen edges but first tile still lines up with the page margin. */
@@ -194,7 +191,6 @@ section[id] { scroll-margin-top: 6rem; }   /* anchor jumps land below the fixed 
   }
   .posts::-webkit-scrollbar { display: none; }
   .post { scroll-snap-align: start; }
-  .post a:hover img { transform: none; }      /* no zoom on touch */
 }
 @media (prefers-reduced-motion: reduce) { .post img { transition: none; } }
 
@@ -220,7 +216,6 @@ section[id] { scroll-margin-top: 6rem; }   /* anchor jumps land below the fixed 
   color: var(--black); background: var(--paper);
   border: 0; border-radius: 0; padding: 0 1.25rem; cursor: pointer;
 }
-.notify__row button:hover { background: var(--crema); color: var(--paper); }
 .notify__fine { font: 0.75rem/1.5 var(--mono); color: var(--paper-dim); }
 .notify__status { font: 0.8rem/1.5 var(--mono); color: var(--crema); min-height: 1.2em; }
 
@@ -257,6 +252,17 @@ section[id] { scroll-margin-top: 6rem; }   /* anchor jumps land below the fixed 
 
 /* ---------- Review mode: add ?review to the URL to outline every placeholder ---------- */
 .review [data-todo] { outline: 1px dashed #e0b03c; outline-offset: 4px; }
+
+/* ---------- Hover: mouse/trackpad only ----------
+   Touch screens keep :hover "stuck" on the last tapped element (e.g. a tapped tab stayed lit after
+   scrolling away). Wrapping every hover rule here means phones never get a sticky hover state. */
+@media (hover: hover) {
+  .link:hover { color: var(--crema); }
+  .bar__nav a:hover { color: var(--paper); }
+  .ctl:hover { border-color: var(--crema); }
+  .post a:hover img { transform: scale(1.03); filter: saturate(1); }
+  .notify__row button:hover { background: var(--crema); color: var(--paper); }
+}
 
 /* ---------- Small screens ---------- */
 @media (max-width: 40rem) {
