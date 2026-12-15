@@ -124,6 +124,13 @@ p { margin: 0; }
   max-width: 11ch;
   text-shadow: 0 2px 30px rgba(13,11,9,.5);             /* legibility on bright frames */
 }
+/* Idle fade: after a few seconds without any movement the hero text fades out so the film plays clean.
+   Fades out slowly (2s), comes back quickly (0.4s) on any mouse, touch, scroll or key. Set by main.js. */
+.hero__name, .hero__title, .hero__cue { transition: opacity .4s ease; }
+.hero.is-idle .hero__name,
+.hero.is-idle .hero__title,
+.hero.is-idle .hero__cue { opacity: 0; transition-duration: 2s; }
+
 .hero__cue {
   align-self: flex-start; margin-top: 2rem;
   font: 500 0.75rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase;
@@ -194,7 +201,7 @@ section[id] { scroll-margin-top: 6rem; }   /* anchor jumps land below the fixed 
 }
 @media (prefers-reduced-motion: reduce) { .post img { transition: none; } }
 
-/* Stay informed (shop signup) */
+/* Stay caffeinated (shop signup) */
 .notify {
   display: grid; gap: var(--gap) calc(var(--gap) * 2);
   grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));   /* never wider than the screen */

@@ -84,7 +84,33 @@
   sections.forEach(s => io.observe(s));
 })();
 
-// Stay-informed form — STUB. Validates the email and shows a message; sends nothing.
+// Hero idle fade: hide headline + tagline after IDLE_MS of no movement while the film plays.
+// Any pointer move, touch, scroll, wheel or key brings them back and restarts the timer.
+(() => {
+  const hero = document.querySelector('.hero');
+  const film = document.getElementById('film');
+  if (!hero || !film) return;
+
+  const IDLE_MS = 5000;
+  let timer;
+  const sleep = () => {
+    // only when the film is actually playing and the hero is still on screen
+    if (!film.paused && window.scrollY < window.innerHeight * 0.3) hero.classList.add('is-idle');
+  };
+  const wake = () => {
+    hero.classList.remove('is-idle');
+    clearTimeout(timer);
+    timer = setTimeout(sleep, IDLE_MS);
+  };
+
+  ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'scroll', 'keydown']
+    .forEach(type => window.addEventListener(type, wake, { passive: true }));
+  film.addEventListener('play', wake);
+  film.addEventListener('pause', () => { clearTimeout(timer); hero.classList.remove('is-idle'); });
+  wake();
+})();
+
+// Stay-caffeinated form — STUB. Validates the email and shows a message; sends nothing.
 // To go live: set the form's action to the newsletter service's endpoint and delete the preventDefault below.
 (() => {
   const form   = document.getElementById('notify-form');

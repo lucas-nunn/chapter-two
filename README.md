@@ -18,7 +18,7 @@ Settings → Pages → Source: *Deploy from a branch* → `main` / `/docs`.
 
 ## Layout
 
-- `docs/index.html`: one page (background film, Visit, Latest, Stay informed)
+- `docs/index.html`: one page (background film, Visit, Latest, Stay caffeinated)
 - `docs/impressum.html`, `docs/datenschutz.html`: legal pages (DRAFTS, need owner details + legal check)
 - `docs/css/style.css`, `docs/js/main.js` (bump the `?v=` on their links after every change)
 - `docs/assets/`: film, poster, logo SVGs, self-hosted fonts (OFL), Instagram images
@@ -27,5 +27,5 @@ Settings → Pages → Source: *Deploy from a branch* → `main` / `/docs`.
 ## Before launch
 
 - Fill all `[bracketed]` placeholders (legal pages, contact email)
-- Connect the "Stay informed" form to a newsletter service (it is a stub)
+- Connect the "Stay caffeinated" form to a newsletter service (it is a stub)
 - Confirm the licence for the film's soundtrack

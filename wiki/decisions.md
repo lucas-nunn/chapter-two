@@ -149,3 +149,13 @@
 
 ## Standing instruction (2026-12-15)
 - User: AUTO-PUSH. After each committed change, push to origin/main (git@github.com:lucas-nunn/chapter-two.git) without asking.
+
+## Round 18 (2026-12-15)
+- Signup heading "Stay informed" → "Stay caffeinated" (user). Renamed in index.html, CSS/JS comments, README.
+- Hero idle fade (user: headline + tagline fade if you watch long enough without moving, return on movement):
+  - main.js: IDLE_MS = 5000. Events that wake: pointermove, pointerdown, touchstart, wheel, scroll, keydown (window, passive).
+  - Only fades while film is playing AND scrollY < 30% of viewport. Pausing the film cancels/undoes the fade.
+  - CSS .hero.is-idle → .hero__name/.hero__title/.hero__cue opacity 0; fade out 2s, back in 0.4s.
+  - Text stays in the DOM (screen readers unaffected).
+- Versions: style.css?v=9, main.js?v=9.
+- Verified 1280px: idle after ~5s → opacity 0; pointermove → opacity 1 within 0.7s; no console errors.
