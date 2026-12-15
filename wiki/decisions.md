@@ -1,0 +1,71 @@
+# Decisions (2026-12-15)
+
+## Brief (user's words, condensed)
+- Website for Chapter One Coffee, Berlin. User states they have permission to use the film.
+- Vibe: DIY but classy, meticulous detail, no BS, real and raw.
+- Colors: black + brown.
+- Main feature: the imagefilm (YouTube R5__Hf44ygM) playing as background.
+
+## Chosen via questions
+- Stack: plain HTML/CSS/JS, no build step, no deps.
+- Video: full 4-min film, muted autoplay loop, dark overlay, sound toggle.
+- Sections: Visit (hours + map), Beans/shop. (User did NOT pick Menu or About.)
+- Layout: single scrolling page.
+
+## Design choices made by agent (not user-confirmed)
+- Fonts: system serif (Iowan/Palatino/Georgia) + system mono. No webfonts yet.
+- Single accent color "crema" #a8754a.
+- Film fixed behind entire page; sections are near-opaque panels over it.
+- Impressum link in footer (German legal requirement, TMG/DDG §5).
+
+## Round 2 (2026-12-15) — user supplied logo photo; asked for more elegant font + "stay informed" for shop
+- Typeface: Cormorant Garamond (user picked). Self-hosted woff2, weights 300/400/500 + 400 italic, latin subset. Mono kept for facts.
+  - CONFLICT/UPDATE: replaces round-1 agent choice of system serif stack.
+- Logo: replaces the hero text title (user picked only this placement; NOT header mark, favicon, or round photo).
+  - CONFLICT/UPDATE: hero label "Berlin · Specialty coffee" removed; subtitle "Coffee · Berlin" in italic serif instead.
+- Shop: "Stay informed" email SIGNUP FORM (user chose form over mailto link). Stubbed — no newsletter provider yet.
+
+## Round 3 (2026-12-15)
+- Beans section REMOVED "for now" (user). Stay-informed signup kept as its own section #shop ("03 · Online shop · Coming soon"). Nav: Visit, Shop.
+  - CONFLICT/UPDATE: round-1 section list had Beans; round-2 nested signup inside Beans.
+- Tagline: "Good coffee, no BS." (user's exact words) — hero line + meta description + JSON-LD slogan.
+- Plant-only mark (no wordmark) added to top bar next to "Chapter One" (user asked).
+- Visit filled from user's Google share link (share.google/SMJSe0IwfF0DgL90h → Google place "Chapter One Coffee"):
+  - Mittenwalder Str. 30, 10961 Berlin (Kreuzberg · Bergmannkiez)
+  - Mon–Fri 08:00–18:00, Sat–Sun 09:00–18:00 (Google table; matches cafe's Instagram bio)
+  - Phone +49 30 25922799; Instagram @chapteronecoffeeberlin ("Your local multi-roaster café. Since 2011.")
+  - Stale source ignored: mitvergnuegen.com lists Mon–Sat 09–18, Sun 11–18 (older).
+- Map: link-out to Google Maps directions, NO embed (avoids third-party cookies / consent banner).
+- Cafe's existing site chapter-one-coffee.com shows a PHP fatal error (broken WordPress) — context for why they need a site.
+
+## Round 4 (2026-12-15)
+- Hero: big logo REMOVED (user). h1 is now the tagline "Good coffee, no BS." at large size. Plant mark stays in top bar only.
+  - CONFLICT/UPDATE: round 2 put logo in hero; round 3 fixed its clipping. assets/img/logo.svg now unused (kept for possible reuse).
+- "Generic lines" removed (user: "Coffee · Berlin type"): hero "Coffee · Berlin", "Kreuzberg · Bergmannkiez", footer "Chapter One Coffee · Berlin", section number eyebrows "02"/"03"; shop label now "Online shop coming soon".
+  - Interpretation by agent — user named only "Coffee · Berlin"; others judged same type. Easy to restore.
+- Impressum + Datenschutz DRAFTED (German, lang="de") as impressum.html / datenschutz.html. Placeholders data-todo; yellow draft banner on both.
+
+## Round 5 (2026-12-15)
+- Hero: "Chapter One" added back as text (h1.hero__name) in the top-bar face: bold mono, uppercase, 0.1em tracking. No plant graphic in hero.
+  - Interpretation: user said "add back 'Chapter One' in the font that it is in the top bar, but not plant". Top bar still keeps its plant mark.
+- Tagline now p.hero__title, smaller: clamp(2.5rem, 7vw, 6rem) (was 3.25rem/10vw/9rem).
+  - CONFLICT/UPDATE: round 4 made the tagline the h1; h1 is now the name (better for search: brand as main heading).
+
+## Round 6 (2026-12-15)
+- Stay-informed placeholder paragraph REMOVED (user). Block is now: label, h2, form.
+- New section #latest "Latest" (between Visit and Shop; nav Visit · Latest · Shop) showing Instagram posts.
+  - Approach: HAND-PICKED (user chose over API auto-sync, click-to-load embed, third-party widget).
+    Reason it matters: no Meta scripts → Datenschutz promise of no cookies/tracking stays true.
+  - Current tiles are STAND-INS: six square frames from the imagefilm, all linking to the profile. Each <li> has data-todo.
+- FLAG (not acted on): film credits show licensed music — Karsten Pflum, "Computer Weekend" (Rump Recordings) and
+  "Further Down the Rabbits' Hole" (Mindwaves Music). Cafe's permission for the film may not cover web use of the music.
+  Site currently keeps the audio track behind the Sound toggle. Options: confirm licence, or strip audio + drop Sound button.
+- Film credits also show "special thanks" names and www.chapter-one-coffee.com; no filmmaker credit visible in last 25 s.
+- Music decision (user, round 6): KEEP audio + Sound button "for now". Licence still unconfirmed — re-raise before launch.
+
+## Round 7 (2026-12-15) — Latest = 3 real Instagram posts (user: "scrape the latest 3 instagram photos ... link to the respective posts")
+- Stand-in film frames REPLACED. Grid now 3 tiles, 4:5 portrait crop, 3 columns at every width.
+- Selection rule (agent): newest PHOTO posts authored by @chapteronecoffeeberlin. Excluded reels/videos and collab posts by
+  other accounts that show on the profile grid (e.g. @roaoats 14 Dec, @ordinarydrip.coffee 7 Dec).
+- Picked: Dg7F6TtjY7I (2026-12-14, GoFundMe appeal), DgxONevjZdo (2026-12-10, "Your local café needs you!"), DeZRGbzjbD4 (2026-10-12, Tanat bag in front of sign).
+- CONTEXT: cafe is fundraising to stay open (GoFundMe gofund.me/c8ebabc76 in IG bio, "Help us stay open!"). Not on site yet — possible support link/section.

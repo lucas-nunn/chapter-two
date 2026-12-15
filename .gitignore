@@ -1,0 +1,5 @@
+# Original YouTube download (42 MB). The site uses site/assets/video/film.mp4.
+/video/
+# Local editor / agent settings
+.claude/
+.DS_Store

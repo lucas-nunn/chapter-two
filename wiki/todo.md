@@ -1,0 +1,14 @@
+# Open items
+- Remaining placeholders: contact email, all [brackets] in impressum.html + datenschutz.html. (?review outlines them.)
+- Better poster frame (current one: frame at 8 s, bright birdhouse on blue sky — too bright for the dark theme).
+- Alt video sources (WebM/AV1) + smaller mobile encode.
+- Legal drafts need owners' details + legal review (lawyer or e-recht24/IT-Recht Kanzlei check) before publishing.
+- Hosting choice.
+- Choose newsletter provider for stay-informed form (EU-hosted preferred, e.g. Brevo/CleverReach/Buttondown) + double opt-in.
+- Ideally get the original vector logo from the cafe; traced version is a stand-in.
+- Optional logo uses not chosen yet: favicon, round coffee photo. (Header mark done round 3.)
+- Restore Beans section later (user: 'for now').
+- Confirm hours with cafe (Google + Instagram agree; one older listing differs).
+- Latest tiles go stale: re-sync manually (procedure in architecture.md) or revisit API auto-sync.
+- Consider a 'Support us' GoFundMe link (cafe is fundraising) — ask user.
+- RESOLVE music licence for film soundtrack (Karsten Pflum tracks) or remove audio + Sound button.

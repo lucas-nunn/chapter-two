@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter One Coffee · Berlin</title>
+  <meta name="description" content="Chapter One Coffee. Good coffee, no BS. Multi-roaster café in Berlin-Kreuzberg since 2011, Mittenwalder Str. 30.">
+  <meta name="theme-color" content="#0d0b09">
+  <link rel="preload" as="image" href="assets/img/poster.jpg">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-garamond-300-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-garamond-400-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <!-- Structured data so search engines show address + hours (schema.org CafeOrCoffeeShop) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Chapter One Coffee",
+    "slogan": "Good coffee, no BS",
+    "foundingDate": "2011",
+    "telephone": "+49 30 25922799",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Mittenwalder Str. 30",
+      "postalCode": "10961",
+      "addressLocality": "Berlin",
+      "addressCountry": "DE"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "18:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday"], "opens": "09:00", "closes": "18:00" }
+    ],
+    "sameAs": ["https://www.instagram.com/chapteronecoffeeberlin/"]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Background film: fixed behind the whole page -->
+  <div class="film" aria-hidden="true">
+    <video id="film" class="film__video" src="assets/video/film.mp4" poster="assets/img/poster.jpg"
+           muted loop playsinline preload="auto"></video>
+    <div class="film__shade"></div>
+  </div>
+
+  <header class="bar">
+    <a class="bar__mark" href="#top">
+      <img src="assets/img/logo-plant.svg" alt="" width="960" height="1560">
+      <span>Chapter One</span>
+    </a>
+    <nav class="bar__nav" aria-label="Main">
+      <a href="#visit">Visit</a>
+      <a href="#latest">Latest</a>
+      <a href="#shop">Shop</a>
+    </nav>
+    <div class="bar__controls">
+      <button type="button" class="ctl" id="ctl-play" aria-pressed="true" aria-label="Pause background film">Pause</button>
+      <button type="button" class="ctl" id="ctl-sound" aria-pressed="false" aria-label="Turn sound on">Sound off</button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero: the film and the tagline, nothing else -->
+    <section class="hero" aria-label="Intro">
+      <h1 class="hero__name">Chapter One</h1>
+      <p class="hero__title">Good coffee, no BS.</p>
+      <a class="hero__cue" href="#visit">Visit ↓</a>
+    </section>
+
+    <!-- 02 · Visit -->
+    <section class="panel" id="visit" aria-labelledby="visit-h">
+      <div class="panel__head">
+        <h2 id="visit-h">Visit</h2>
+      </div>
+
+      <div class="visit">
+        <div class="visit__col">
+          <p class="label">Address</p>
+          <address class="visit__addr">
+            Mittenwalder Str. 30<br>
+            10961 Berlin
+          </address>
+        </div>
+
+        <div class="visit__col">
+          <p class="label">Hours</p>
+          <table class="hours" aria-label="Opening hours">
+            <tbody>
+              <tr><th scope="row">Mon–Fri</th><td>08:00–18:00</td></tr>
+              <tr><th scope="row">Sat–Sun</th><td>09:00–18:00</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="visit__col">
+          <p class="label">Find us</p>
+          <ul class="visit__links">
+            <li><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Chapter+One+Coffee+Mittenwalder+Str.+30+10961+Berlin" target="_blank" rel="noopener">Directions →</a></li>
+            <li><a class="link" href="tel:+493025922799">+49 30 259 227 99</a></li>
+            <li><a class="link" href="https://www.instagram.com/chapteronecoffeeberlin/" target="_blank" rel="noopener">@chapteronecoffeeberlin</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest: HAND-PICKED Instagram posts. No embed, no Meta scripts.
+         To update: save the post image as assets/img/latest/post-N.jpg (720px wide, portrait OK),
+         set href to the post's URL (instagram.com/p/...), write alt text that includes any words on the image.
+         Keep 3, newest first. Last synced 2026-12-15: posts of 14 Dec, 10 Dec, 12 Oct 2026. -->
+    <section class="panel" id="latest" aria-labelledby="latest-h">
+      <div class="panel__head panel__head--row">
+        <h2 id="latest-h">Latest</h2>
+        <a class="link label-link" href="https://www.instagram.com/chapteronecoffeeberlin/" target="_blank" rel="noopener">@chapteronecoffeeberlin →</a>
+      </div>
+      <ul class="posts">
+        <li class="post">
+          <a href="https://www.instagram.com/p/Dg7F6TtjY7I/" target="_blank" rel="noopener">
+            <img src="assets/img/latest/post-1.jpg" alt="“We started a GoFundMe. Help us save Chapter One in Bergmannkiez.” An espresso cup on a wooden window sill." width="720" height="900" loading="lazy">
+          </a>
+        </li>
+        <li class="post">
+          <a href="https://www.instagram.com/p/DgxONevjZdo/" target="_blank" rel="noopener">
+            <img src="assets/img/latest/post-2.jpg" alt="“Your local café needs you! Help us save Chapter One in Bergmannkiez.” Close-up of coffee in a cup." width="720" height="900" loading="lazy">
+          </a>
+        </li>
+        <li class="post">
+          <a href="https://www.instagram.com/p/DeZRGbzjbD4/" target="_blank" rel="noopener">
+            <img src="assets/img/latest/post-3.jpg" alt="A bag of Tanat coffee held up in front of the Chapter One sign." width="720" height="960" loading="lazy">
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Shop (coming soon). Beans list removed for now, see wiki. -->
+    <section class="panel" id="shop" aria-labelledby="shop-h">
+      <!-- Stay informed: shop not open yet. Form is a STUB until a newsletter service is chosen. -->
+      <div class="notify">
+        <div class="notify__text">
+          <p class="label">Online shop coming soon</p>
+          <h2 id="shop-h">Stay informed</h2>
+        </div>
+
+        <form class="notify__form" id="notify-form" action="#" method="post" data-todo novalidate>
+          <label class="label" for="notify-email">Email</label>
+          <div class="notify__row">
+            <input id="notify-email" name="email" type="email" autocomplete="email" required
+                   placeholder="you@example.com">
+            <button type="submit">Notify me</button>
+          </div>
+          <p class="notify__fine">
+            Only shop news. Unsubscribe any time. You'll get one email to confirm first.
+            <a href="datenschutz.html#newsletter" class="link">Privacy</a>
+          </p>
+          <p class="notify__status" id="notify-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <a href="https://www.instagram.com/chapteronecoffeeberlin/" class="link" target="_blank" rel="noopener">Instagram</a>
+    <span data-todo>[Email]</span>
+    <a href="impressum.html" class="link">Impressum</a>
+    <a href="datenschutz.html" class="link">Datenschutz</a>
+  </footer>
+
+</body>
+</html>
