@@ -72,10 +72,19 @@
 
   const visible = new Set();
   const render = () => {
-    const current = sections.find(s => visible.has(s.id));   // first visible one in page order
+    // At the very bottom the last section may be too short to reach the middle band: mark it anyway.
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    const current = atBottom ? sections[sections.length - 1]
+                             : sections.find(s => visible.has(s.id));   // first visible one in page order
     links.forEach(a => a.removeAttribute('aria-current'));
     if (current) byId.get(current.id).setAttribute('aria-current', 'location');
   };
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; render(); });
+  }, { passive: true });
   // A section counts as "current" when it crosses a thin band just above the middle of the screen.
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id));

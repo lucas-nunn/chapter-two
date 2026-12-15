@@ -159,3 +159,17 @@
   - Text stays in the DOM (screen readers unaffected).
 - Versions: style.css?v=9, main.js?v=9.
 - Verified 1280px: idle after ~5s → opacity 0; pointermove → opacity 1 within 0.7s; no console errors.
+
+## Round 19 (2026-12-15) — Shop section too short for nav highlight (user)
+- Added 2 PLACEHOLDER photos under the signup: Tanat bags held in front of the Chapter One sign, from IG post
+  DeZRGbzjbD4 (12 Oct 2026) slides 1–2 (slide 3 is already Latest tile 3). Files docs/assets/img/shop/beans-1.jpg, beans-2.jpg (720×960).
+  - Captions (mono): "Ethiopia · Alo Bombe · zero-fermentation washed", "Ethiopia · Alo Bore · washed".
+    Source: post caption — three coffees from producer Tamiru Tadesse (@tamiru_tadesse.t), roasted by @tanat.coffee.
+  - Markup reuses .posts/.post tiles (ul.posts.posts--shop): 3-col grid with 2 tiles on desktop = same tile size as Latest;
+    swipe row on phones. Links to the post with ?img_index=N.
+- Nav highlight robustness: main.js render() marks the LAST section when scrolled to the page bottom; scroll listener (rAF-throttled)
+  re-renders since IntersectionObserver alone doesn't fire at the bottom.
+- Getting carousel slides: /media/?size=l ignores img_index (always slide 1). Instead open /p/<ID>/ in the pane, close the
+  sign-up modal, step with the "Weiter" button and read img.currentSrc (3024×4032 Ultra-HDR JPEG); curl it; ffmpeg -map 0:v:0.
+- Versions: style.css?v=10, main.js?v=10.
+- Verified: 1280 tiles 381px (= Latest), Shop current at signup + bottom; 430×932 phone same, swipe row 310px tiles, no overflow.

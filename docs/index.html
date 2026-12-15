@@ -9,8 +9,8 @@
   <link rel="preload" as="image" href="assets/img/poster.jpg">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-garamond-300-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-garamond-400-normal.woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=9">
-  <script src="js/main.js?v=9" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=10">
+  <script src="js/main.js?v=10" defer></script>
   <!-- Structured data so search engines show address + hours (schema.org CafeOrCoffeeShop) -->
   <script type="application/ld+json">
   {
@@ -156,6 +156,23 @@
           <p class="notify__status" id="notify-status" role="status" aria-live="polite"></p>
         </form>
       </div>
+
+      <!-- Shop photos: PLACEHOLDERS until the shop has product shots. From Instagram post DeZRGbzjbD4 (12 Oct 2026),
+           slides 1 and 2. Same tile style as Latest (3-col grid on desktop, swipe row on phones). -->
+      <ul class="posts posts--shop">
+        <li class="post">
+          <a href="https://www.instagram.com/p/DeZRGbzjbD4/?img_index=1" target="_blank" rel="noopener">
+            <img src="assets/img/shop/beans-1.jpg" alt="A bag of Tanat coffee, Ethiopia Alo Bombe, held up in front of the Chapter One sign." width="720" height="960" loading="lazy">
+          </a>
+          <p class="post__cap">Ethiopia · Alo Bombe · zero-fermentation washed</p>
+        </li>
+        <li class="post">
+          <a href="https://www.instagram.com/p/DeZRGbzjbD4/?img_index=2" target="_blank" rel="noopener">
+            <img src="assets/img/shop/beans-2.jpg" alt="A bag of Tanat coffee, Ethiopia Alo Bore, held up in front of the Chapter One sign." width="720" height="960" loading="lazy">
+          </a>
+          <p class="post__cap">Ethiopia · Alo Bore · washed</p>
+        </li>
+      </ul>
     </section>
 
   </main>
