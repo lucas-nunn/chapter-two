@@ -69,3 +69,9 @@
   other accounts that show on the profile grid (e.g. @roaoats 14 Dec, @ordinarydrip.coffee 7 Dec).
 - Picked: Dg7F6TtjY7I (2026-12-14, GoFundMe appeal), DgxONevjZdo (2026-12-10, "Your local café needs you!"), DeZRGbzjbD4 (2026-10-12, Tanat bag in front of sign).
 - CONTEXT: cafe is fundraising to stay open (GoFundMe gofund.me/c8ebabc76 in IG bio, "Help us stay open!"). Not on site yet — possible support link/section.
+
+## Round 8 (2026-12-15) — pushed to GitHub
+- Repo: github.com/lucas-nunn/chapter-two (was empty). Branch main. Remote uses SSH (git@github.com:...) — HTTPS has no stored credentials on this machine; SSH key works.
+- .gitignore: /video/ (raw 42 MB YouTube download, NOT in repo), .claude/, .DS_Store. Gotcha: plain `video/` also ignored site/assets/video/ — must be anchored.
+- README.md added (run locally, layout, before-launch checklist).
+- gh CLI not installed.
