@@ -142,3 +142,7 @@
   bare :hover; add it inside that block. .post focus-visible zoom kept outside (keyboard).
 - Verified in touch emulation (hover:none): tap Latest → scroll to Shop → only Shop lit; scroll to Visit → only Visit lit.
 - style.css?v=7.
+
+## Round 17 (2026-12-15) — Stay informed alignment (user: dislikes bottom-aligned columns)
+- .notify align-items end → start. Wide screens: "Online shop coming soon" and "Email" labels now on the same line (verified 1280px).
+  Phones unaffected (single column). style.css?v=8.

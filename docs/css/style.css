@@ -198,7 +198,7 @@ section[id] { scroll-margin-top: 6rem; }   /* anchor jumps land below the fixed 
 .notify {
   display: grid; gap: var(--gap) calc(var(--gap) * 2);
   grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));   /* never wider than the screen */
-  align-items: end;
+  align-items: start;                                      /* both columns start on the same line (labels level) */
 }
 .notify h2 { font-size: clamp(2.25rem, 6vw, 4.5rem); margin: 0.75rem 0 1rem; }
 .notify__form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
