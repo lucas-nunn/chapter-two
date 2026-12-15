@@ -1,16 +1,16 @@
 # Architecture
 
 ## Files
-- site/index.html — single page: fixed film, header bar, hero (h1 name + tagline), #visit, #latest, #shop, footer
-- site/impressum.html, site/datenschutz.html — legal pages (German), same CSS, solid bar, no film
-- site/css/style.css — tokens in :root, then sections in page order
-- site/js/main.js — film controls only
-- site/assets/video/film.mp4 — web encode (14 MB)
-- site/assets/img/poster.jpg — frame at 8 s of the encode
-- site/assets/img/logo.svg — traced white logo (plant-pot + CHAPTER ONE), fill #ece4d8, viewBox 1720x1560 (hero)
-- site/assets/img/logo-plant.svg — plant+pot only, viewBox 960x1560 (top bar)
-- site/assets/img/src/logo-photo.webp — user-supplied source (611px, logo on coffee surface)
-- site/assets/fonts/ — Cormorant Garamond woff2 (from Fontsource via jsdelivr) + OFL-LICENSE.txt
+- docs/index.html — single page: fixed film, header bar, hero (h1 name + tagline), #visit, #latest, #shop, footer
+- docs/impressum.html, docs/datenschutz.html — legal pages (German), same CSS, solid bar, no film
+- docs/css/style.css — tokens in :root, then sections in page order
+- docs/js/main.js — film controls only
+- docs/assets/video/film.mp4 — web encode (14 MB)
+- docs/assets/img/poster.jpg — frame at 8 s of the encode
+- docs/assets/img/logo.svg — traced white logo (plant-pot + CHAPTER ONE), fill #ece4d8, viewBox 1720x1560 (hero)
+- docs/assets/img/logo-plant.svg — plant+pot only, viewBox 960x1560 (top bar)
+- docs/assets/img/src/logo-photo.webp — user-supplied source (611px, logo on coffee surface)
+- docs/assets/fonts/ — Cormorant Garamond woff2 (from Fontsource via jsdelivr) + OFL-LICENSE.txt
 - video/Chapter One Coffee Berlin Imagefilm.mp4 — original download (42 MB, 720p, 239 s)
 - .claude/launch.json — preview server "site": python3 http.server on :4173
 

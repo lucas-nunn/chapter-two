@@ -5,17 +5,23 @@ Static site for Chapter One Coffee, Mittenwalder Str. 30, 10961 Berlin. Plain HT
 ## Run locally
 
 ```bash
-python3 -m http.server 4173 -d site
+python3 -m http.server 4173 -d docs
 ```
 
 Then open http://localhost:4173. Add `?review` to the URL to outline every placeholder that still needs real content.
 
+## GitHub Pages
+
+The site lives in `docs/` so Pages can publish it straight from the branch:
+Settings → Pages → Source: *Deploy from a branch* → `main` / `/docs`.
+`docs/.nojekyll` makes Pages serve the files as-is (no Jekyll build). Only `docs/` is published; `wiki/` and this README are not.
+
 ## Layout
 
-- `site/index.html`: one page (background film, Visit, Latest, Stay informed)
-- `site/impressum.html`, `site/datenschutz.html`: legal pages (DRAFTS, need owner details + legal check)
-- `site/css/style.css`, `site/js/main.js`
-- `site/assets/`: film, poster, logo SVGs, self-hosted fonts (OFL), Instagram images
+- `docs/index.html`: one page (background film, Visit, Latest, Stay informed)
+- `docs/impressum.html`, `docs/datenschutz.html`: legal pages (DRAFTS, need owner details + legal check)
+- `docs/css/style.css`, `docs/js/main.js` (bump the `?v=` on their links after every change)
+- `docs/assets/`: film, poster, logo SVGs, self-hosted fonts (OFL), Instagram images
 - `wiki/`: working notes and decision log
 
 ## Before launch

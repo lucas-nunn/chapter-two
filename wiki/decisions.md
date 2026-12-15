@@ -93,3 +93,15 @@
   Scrollbar hidden; hover zoom disabled on touch. Desktop unchanged (3-col grid).
 - CSS version bumped to ?v=3 (rule: bump on every style.css/main.js change).
 - Verified: 375px tiles 268px, last tile ends at right margin when scrolled; 320px no page overflow; desktop 3 cols.
+
+## Round 11 (2026-12-15) — artifact publish declined
+- User asked to publish the site as a claude.ai artifact. Declined: artifact rules forbid publishing pages that carry a real
+  organization's name/branding and would work as the real thing, regardless of claimed permission. Site stays as files + GitHub repo.
+
+## Round 12 (2026-12-15) — repo restructured for GitHub Pages
+- CONFLICT/UPDATE: site/ renamed to docs/ (git mv). All earlier wiki entries saying site/... now mean docs/...
+  (architecture.md + todo.md paths rewritten; decisions.md left as historical log).
+- docs/.nojekyll added → Pages serves files as-is. Only docs/ is published; wiki/ and README stay unpublished.
+- Pages must be switched on once in repo Settings → Pages → main /docs (no gh CLI here to do it).
+- Expected URL: https://lucas-nunn.github.io/chapter-two/ (all asset paths are relative, so the /chapter-two/ prefix is fine).
+- Preview config (.claude/launch.json) now serves docs/.
