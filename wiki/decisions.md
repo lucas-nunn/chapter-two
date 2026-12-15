@@ -146,3 +146,6 @@
 ## Round 17 (2026-12-15) — Stay informed alignment (user: dislikes bottom-aligned columns)
 - .notify align-items end → start. Wide screens: "Online shop coming soon" and "Email" labels now on the same line (verified 1280px).
   Phones unaffected (single column). style.css?v=8.
+
+## Standing instruction (2026-12-15)
+- User: AUTO-PUSH. After each committed change, push to origin/main (git@github.com:lucas-nunn/chapter-two.git) without asking.
