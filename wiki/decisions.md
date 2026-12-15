@@ -173,3 +173,18 @@
   sign-up modal, step with the "Weiter" button and read img.currentSrc (3024×4032 Ultra-HDR JPEG); curl it; ffmpeg -map 0:v:0.
 - Versions: style.css?v=10, main.js?v=10.
 - Verified: 1280 tiles 381px (= Latest), Shop current at signup + bottom; 430×932 phone same, swipe row 310px tiles, no overflow.
+
+## Round 20 (2026-12-15) — Latest tile 3 swapped; Shop gets 6 bean photos
+- Latest tile 3 = user-picked: ROA collab post Dg7dgeBjaBv slide 8 (14 Dec 2026; carafe + cups on window sill, "Chapter One" lettering).
+  CONFLICT/UPDATE: replaces round-7 rule "only cafe-authored photo posts" for this tile (user choice). Old Tanat tile moved to shop/beans-3.jpg.
+- Shop row now 6 tiles (2×3 desktop, swipe row phones), alternating Tanat with others:
+  1 Tanat Alo Bombe (DeZRGbzjbD4 s1) · 2 Sandbox, Ethiopia (DcgSL_4DbSz, 26 Aug) · 3 Datura, Kenya (DZsVqp2jXnb, 17 Jun; @daturacoffee_paris)
+  4 Tanat Alo Bore (s2) · 5 SEY filter (DYmd719jS95, 21 May) · 6 Tanat Alo Village (s3).
+  Captions now "Roaster · origin". .posts--shop row-gap 1.75rem for captions.
+- More candidates if needed (all "bag in front of sign"): DdT8f53DfXH (DAK), DdT7tIEtiPw + DcVY3WzjZu8 (Tim Wendelboe),
+  DcTISe9jZi1 (Moby Dick), DbvFEtCjQpC (Untitled), DY9sCpaDfpP (Replica). Shelf/retail shots: DYB9y8xDSN2, DVRf3GnDXuM, DTsqyy1jO5n.
+- Instagram access: the USER signed in to Instagram in the browser pane (their own account) → full grid (1,192 posts; 142 cafe-authored loaded
+  after 14 scrolls). Never act on that account beyond reading. Logged-out = only 12 newest.
+- Tooling: zsh doesn't word-split $VAR in for-loops (write lists inline). This ffmpeg has no drawtext (no freetype) → contact sheets unlabelled,
+  read by position. Captions via same-origin fetch('/p/<ID>/') + og:description.
+- style.css?v=11. Verified 1280 (6 tiles 381px, 2 rows) and 390 phone (swipe, 280px tiles, Shop highlighted, no overflow).

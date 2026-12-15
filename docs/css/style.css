@@ -180,7 +180,7 @@ section[id] { scroll-margin-top: 6rem; }   /* anchor jumps land below the fixed 
 }
 .post a:focus-visible img { transform: scale(1.03); filter: saturate(1); }
 /* Shop photos reuse the Latest tiles; two tiles sit in the same 3-column grid so they match Latest's size */
-.posts.posts--shop { margin-top: clamp(2.5rem, 6vw, 4rem); }
+.posts.posts--shop { margin-top: clamp(2.5rem, 6vw, 4rem); row-gap: 1.75rem; }   /* room for captions between rows */
 .post__cap { font: 0.75rem/1.5 var(--mono); color: var(--paper-dim); margin-top: 0.6rem; letter-spacing: 0.03em; }
 
 /* Phones: tiles too small to read in 3 columns → one swipeable row.
