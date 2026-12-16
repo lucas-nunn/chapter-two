@@ -317,3 +317,7 @@
 - UNVERIFIED claim still on page: "Mit dem Hoster besteht ein Vertrag zur Auftragsverarbeitung (Art. 28)". Owner must confirm an AV-Vertrag
   exists with ispOne (usually signable in the panel/by request) or the sentence must go.
 - Only remaining placeholder: newsletter provider, inside the flag-hidden #newsletter section.
+
+## Round 29 (2026-12-16) — tagline changed (user)
+- CONFLICT with Round 3 ("Good coffee, no BS"): tagline is now "For coffee’s sake." (typographic apostrophe; capitalised + full stop
+  to match the hero style). Updated in hero p.hero__title, meta description, JSON-LD slogan. Banner-removal upload confirmed live.
