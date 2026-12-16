@@ -278,3 +278,6 @@
 - docs/.htaccess: any request that is not https OR not host chapter-one-coffee.com → 301 to https://chapter-one-coffee.com%{REQUEST_URI}.
   (https://www… can't be fixed by a redirect — TLS fails first. Fix = order more certs in SSL-Verwaltung for www + chapter-one-berlin.com.)
   HSTS left commented out until www is covered.
+- 2026-12-16 deployed .htaccess + footer change (FTPS mirror: .htaccess new, index.html modified). Verified: http on all 4 hostnames → 301 → https://chapter-one-coffee.com (path kept, 1 hop, no loop);
+  https apex 200 incl. CSS/video; browser: secure context, film plays, fonts load, no console errors. Site is LIVE at https://chapter-one-coffee.com.
+- Open: certs for www.chapter-one-coffee.com / chapter-one-berlin.com (user action in SSL-Verwaltung) → then optionally enable HSTS line in .htaccess.
