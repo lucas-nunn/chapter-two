@@ -270,3 +270,11 @@
 - Footer now: Instagram · Impressum · Datenschutz. Legal pages still have [E-Mail-Adresse] placeholders: KEEP — § 5 DDG requires an
   email address in the Impressum; fill with the real address, don't delete.
 - Not yet uploaded to the server: will ride along with the .htaccess https redirect upload (one password prompt).
+
+## HTTPS (2026-12-16)
+- Let's Encrypt cert issued ~08:41 (issuer YE2) for chapter-one-coffee.com ONLY (SAN = apex). www.chapter-one-coffee.com and
+  chapter-one-berlin.com (+www) still get the server's self-signed default → https fails there.
+- Apache terminates TLS itself (HTTP/2, no proxy headers); parent www/.htaccess (other site) already redirects via %{HTTPS} → safe to use.
+- docs/.htaccess: any request that is not https OR not host chapter-one-coffee.com → 301 to https://chapter-one-coffee.com%{REQUEST_URI}.
+  (https://www… can't be fixed by a redirect — TLS fails first. Fix = order more certs in SSL-Verwaltung for www + chapter-one-berlin.com.)
+  HSTS left commented out until www is covered.

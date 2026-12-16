@@ -1,0 +1,16 @@
+# Chapter One — Apache rules for the ispOne/adminflex webspace (www/chapteronecoffee/).
+# GitHub Pages ignores this file.
+#
+# One canonical address: https://chapter-one-coffee.com
+# The Let's Encrypt certificate covers ONLY chapter-one-coffee.com (not www., not chapter-one-berlin.com),
+# so every plain-http request, on any of those names, is sent there with the same path.
+# Having this file with "RewriteEngine On" also stops the parent folder's WordPress rules (other site) from applying here.
+
+RewriteEngine On
+
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} !^chapter-one-coffee\.com$ [NC]
+RewriteRule ^ https://chapter-one-coffee.com%{REQUEST_URI} [R=301,L]
+
+# Once a certificate also covers www.chapter-one-coffee.com, consider adding HSTS:
+# Header always set Strict-Transport-Security "max-age=31536000"
