@@ -308,4 +308,4 @@
   "Fotos, falls nicht anders gekennzeichnet: Nora Šmahelová, Berlin".
 - Deliberately NOT copied: the Steuernummer (not required by § 5 DDG; publishing it is discouraged); "§ 10 MDStV" (repealed; we use
   § 18 Abs. 2 MStV). Never record the Steuernummer in repo/wiki.
-- Still todo: film credit; draft banner (user decision); Datenschutz hoster + log retention.
+- Film credit: "Neue Abteilung, Berlin" (from YouTube description; their spelling "Neue-Abteilung"). Still todo: draft banner (user decision); Datenschutz hoster + log retention.
