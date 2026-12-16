@@ -237,3 +237,14 @@
 - Backup page: host "Backup-PC" server; shows its access password on screen (not recorded).
 - Recommended procedure given to user: back up DB → FTPS upload zip contents into NEW folder /www/chapteronecoffee (sibling of chapteronetwo)
   → Domains: point chapter-one-coffee.com (+ chapter-one-berlin.com) to it → SSL: order Let's Encrypt → later add .htaccess http→https redirect.
+
+## Deployed to ispOne/adminflex (2026-12-16)
+- Server layout (FTP, main account): web root = www/. www/ itself = norasmahelova.de (WordPress, its .htaccess forces https to host root).
+  www/chapteronetwo/ = broken old Chapter One WordPress; www/chapteronetwo copy/, www/chapterone/ = older copies. NOT touched.
+- Uploaded docs/ → www/chapteronecoffee/ with lftp over explicit FTPS (user typed the password in a Terminal tab; Claude never saw it):
+  lftp -u <ftp-user> -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; mirror -R --verbose --exclude-glob .nojekyll --exclude-glob .DS_Store '<abs path>/docs/' www/chapteronecoffee/; bye" server53.adminflex.de
+  Result: 30 files, 9 dirs, 16,070,377 bytes. mirror -R without --delete = additive only. Re-run same command to deploy updates.
+- Verified via https://333860.server53.adminflex.de/chapteronecoffee/ (default domain; plain http redirects to host root because of www/.htaccess):
+  all assets 200 with correct types, video Range → 206 (Safari OK), film plays, fonts load, no console errors.
+- REMAINING (user, in panel): Domains → chapter-one-coffee.com (+ chapter-one-berlin.com) "ändern" → /chapteronecoffee; then SSL-Verwaltung →
+  Let's Encrypt "Bestellen"; then Claude adds .htaccess http→https redirect. Rollback = point domain back to /chapteronetwo.
