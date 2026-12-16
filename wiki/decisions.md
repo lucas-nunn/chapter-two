@@ -287,3 +287,4 @@
   Inhaber Björn Köpke, email bjoern@chapter-one-coffee.com (mailto link on both legal pages).
 - Impressum: "Vertreten durch" → "Inhaber"; MStV responsible = Björn Köpke; Registereintrag kept (e.K. ⇒ registered), number [HRA …] still todo.
 - Datenschutz controller filled. Draft banner kept until legal check + remaining placeholders.
+- HRA 45847 B (user gave "45847"; " B" = AG Charlottenburg suffix, added by Claude — confirm).
