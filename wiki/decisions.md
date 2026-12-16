@@ -265,3 +265,8 @@
   Server copies verified byte-identical to local; pages serve v=13. Domain still points at old folder until user switches it in Domains.
 - 2026-12-16: user switched Domains → chapter-one-coffee.com AND chapter-one-berlin.com now serve /chapteronecoffee (new site, v=13) over http.
   HTTPS still fails (no certificate) → next: SSL-Verwaltung → Let's Encrypt "Bestellen", then add .htaccess http→https redirect.
+
+## Round 23 (2026-12-16) — footer email placeholder removed (user)
+- Footer now: Instagram · Impressum · Datenschutz. Legal pages still have [E-Mail-Adresse] placeholders: KEEP — § 5 DDG requires an
+  email address in the Impressum; fill with the real address, don't delete.
+- Not yet uploaded to the server: will ride along with the .htaccess https redirect upload (one password prompt).
