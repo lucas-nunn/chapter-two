@@ -203,3 +203,14 @@
 - Versions: style.css?v=12, main.js?v=12.
 - Verified: 1280 → 6 visible, click → 12 visible + all loaded, focus on DAK tile, button gone; 390 phone same, row scrolled to tile 7,
   no page overflow; JS-off simulation → 12 visible, button display none.
+
+## Diagnosis (2026-12-16) — live site chapter-one-coffee.com down
+- HTTP 200 but body = PHP fatal: "Call to undefined function get_magic_quotes_gpc() in /www/chapteronetwo/wp-includes/load.php:545".
+  Cause: very old WordPress core running on PHP 8+ (get_magic_quotes_gpc was removed in PHP 8.0). Host upgraded PHP; WP never updated.
+- HTTPS fails (curl status 000 → no valid TLS certificate). Only plain http answers.
+- DNS: A (apex + www) 84.38.79.53; NS dns1/dns2.ispone-business.de; MX mailin/smtp01/smtp02.adminflex.de (cafe EMAIL lives here —
+  any DNS change must keep MX).
+- Fix options given to user: (A) switch domain to PHP 7.4 in host panel = quick but insecure stopgap; (B) A + update WP/theme/plugins then PHP 8.x;
+  (C, recommended) upload docs/ static site to the same webspace (/www/chapteronetwo/) after backup + enable Let's Encrypt SSL — keeps domain,
+  email and German hosting (AV-Vertrag with ispOne for Datenschutz §2); (D) point DNS to GitHub Pages, keep MX.
+- Claude cannot log in to the host (credentials are the owners'); can prepare an upload package + steps.
