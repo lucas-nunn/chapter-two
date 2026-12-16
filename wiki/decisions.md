@@ -321,3 +321,7 @@
 ## Round 29 (2026-12-16) — tagline changed (user)
 - CONFLICT with Round 3 ("Good coffee, no BS"): tagline is now "For coffee’s sake." (typographic apostrophe; capitalised + full stop
   to match the hero style). Updated in hero p.hero__title, meta description, JSON-LD slogan. Banner-removal upload confirmed live.
+
+## Round 30 (2026-12-16) — hero text on the right (user)
+- .hero: margin-left:auto + align-items:flex-end + text-align:right; .hero__cue align-self:flex-end (cue moved with the text so the
+  group stays together). css ?v=15. Verified 1280x800 and 390x844, no horizontal overflow. "For coffee's sake" upload confirmed live.
