@@ -309,3 +309,11 @@
 - Deliberately NOT copied: the Steuernummer (not required by § 5 DDG; publishing it is discouraged); "§ 10 MDStV" (repealed; we use
   § 18 Abs. 2 MStV). Never record the Steuernummer in repo/wiki.
 - Film credit: "Neue Abteilung, Berlin" (from YouTube description; their spelling "Neue-Abteilung"). Still todo: draft banner (user decision); Datenschutz hoster + log retention.
+
+## Round 28 (2026-12-16) — draft banners removed (user: "Both pages")
+- Removed .legal__draft banner + DRAFT comments from impressum.html and datenschutz.html (CSS class kept, unused).
+- Hoster filled from ispone-business.de/impressum: ispOne business GmbH, Weißdornweg 3, 77955 Ettenheim.
+- Log retention: no number known → reworded to "gelöscht, sobald sie für diesen Zweck nicht mehr erforderlich sind" (no visible bracket).
+- UNVERIFIED claim still on page: "Mit dem Hoster besteht ein Vertrag zur Auftragsverarbeitung (Art. 28)". Owner must confirm an AV-Vertrag
+  exists with ispOne (usually signable in the panel/by request) or the sentence must go.
+- Only remaining placeholder: newsletter provider, inside the flag-hidden #newsletter section.
