@@ -301,3 +301,11 @@
   MySQL DB "Chapter One" (wp_posts) or the Wayback Machine (CDX API rate-limited us 429; browser pane needs user to request archive.org).
 - Web search: listings name Nora Šmahelová as co-founder with Björn Köpke (owns norasmahelova.de on same hosting). User says firm is
   "Chapter One e.K." — if Nora is a co-owner, legal form may differ. FLAG: unverified.
+
+## Round 27 (2026-12-16) — Impressum aligned with archived original (user supplied Wayback copy, 2025-04 capture of /impressum-4/)
+- Old Impressum CONFIRMS: Chapter One e.K., Inhaber Björn Köpke, HRA 45847 B (Charlottenburg) → resolves Round 26 flag (e.K. is right).
+- Added: USt-IdNr (old page labelled it "Steuer ID"; DE+9 digits = VAT ID); "Haftung für Links" disclaimer; copyright note +
+  "Fotos, falls nicht anders gekennzeichnet: Nora Šmahelová, Berlin".
+- Deliberately NOT copied: the Steuernummer (not required by § 5 DDG; publishing it is discouraged); "§ 10 MDStV" (repealed; we use
+  § 18 Abs. 2 MStV). Never record the Steuernummer in repo/wiki.
+- Still todo: film credit; draft banner (user decision); Datenschutz hoster + log retention.
