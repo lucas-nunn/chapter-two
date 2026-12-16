@@ -2,10 +2,11 @@
    Black + brown. One serif for voice, one mono for facts. No framework. */
 
 /* ===== FEATURE FLAG: SHOP (signup "Stay caffeinated" + bean photos) — currently OFF =====
-   Hides the whole #shop section and its "Shop" menu link on every page.
+   Hides the whole #shop section, its "Shop" menu link, and the newsletter section (#newsletter) of datenschutz.html.
    To turn the shop back ON: delete this block, then bump ?v= on the css link in all three HTML files.
    (Before that, connect the signup form to a newsletter service — see wiki/todo.md.) */
 #shop,
+#newsletter,
 .bar__nav a[href$="#shop"] { display: none !important; }
 /* ===== end feature flag ===== */
 

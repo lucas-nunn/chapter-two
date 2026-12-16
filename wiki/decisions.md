@@ -288,3 +288,9 @@
 - Impressum: "Vertreten durch" → "Inhaber"; MStV responsible = Björn Köpke; Registereintrag kept (e.K. ⇒ registered), number [HRA …] still todo.
 - Datenschutz controller filled. Draft banner kept until legal check + remaining placeholders.
 - HRA 45847 B (user gave "45847"; " B" = AG Charlottenburg suffix, added by Claude — confirm).
+
+## Round 25 (2026-12-16) — Datenschutz newsletter section behind SHOP flag (user)
+- Rationale: privacy notice must describe actual processing (Art. 13 DSGVO); signup is off, so its section is hidden.
+- #newsletter added to the SHOP feature-flag selector in style.css (css ?v=14). Section moved to the END (now "9.") so visible
+  numbering 1–8 has no gap while hidden. "Kurz gesagt" no longer mentions the newsletter ("etwa wenn Sie uns schreiben").
+- Turning shop ON = delete flag block → #shop AND #newsletter reappear together; fill newsletter provider first.
