@@ -294,3 +294,10 @@
 - #newsletter added to the SHOP feature-flag selector in style.css (css ?v=14). Section moved to the END (now "9.") so visible
   numbering 1–8 has no gap while hidden. "Kurz gesagt" no longer mentions the newsletter ("etwa wenn Sie uns schreiben").
 - Turning shop ON = delete flag block → #shop AND #newsletter reappear together; fill newsletter provider first.
+
+## Round 26 (2026-12-16) — search for the OLD Impressum
+- FTP read-only scan of www/chapterone + www/chapteronetwo (both WordPress: themes catch-kathmandu, landscape, twenty*; plugins
+  akismet, antispam-bee, no-comments, wp-maintenance; no cache plugin, no PDFs/SQL dumps). No Impressum file → text lives only in the
+  MySQL DB "Chapter One" (wp_posts) or the Wayback Machine (CDX API rate-limited us 429; browser pane needs user to request archive.org).
+- Web search: listings name Nora Šmahelová as co-founder with Björn Köpke (owns norasmahelova.de on same hosting). User says firm is
+  "Chapter One e.K." — if Nora is a co-owner, legal form may differ. FLAG: unverified.
