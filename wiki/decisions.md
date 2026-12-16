@@ -263,3 +263,5 @@
   idle class set but opacity 1, no overflow.
 - Round 22 deployed 2026-12-16: pushed to GitHub (4fce80f) and FTPS mirror to www/chapteronecoffee/ (5 changed files: 3 HTML, style.css, main.js).
   Server copies verified byte-identical to local; pages serve v=13. Domain still points at old folder until user switches it in Domains.
+- 2026-12-16: user switched Domains → chapter-one-coffee.com AND chapter-one-berlin.com now serve /chapteronecoffee (new site, v=13) over http.
+  HTTPS still fails (no certificate) → next: SSL-Verwaltung → Let's Encrypt "Bestellen", then add .htaccess http→https redirect.
