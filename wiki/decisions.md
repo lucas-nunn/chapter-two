@@ -222,3 +222,18 @@
   → both must be removed (after backup) or the old error keeps showing. Back up files + MySQL DB first.
 - Claude must not enter host/FTP passwords; user uploads (FTP client or panel file manager), or signs in to adminflex in the browser
   pane so Claude can read the menus and point.
+
+## adminflex panel walkthrough (2026-12-16, READ-ONLY, user logged in; nothing changed)
+- NOTE: repo may be public → no account numbers, usernames or passwords recorded here.
+- Menu (left): Allgemein, Domains, SSL-Verwaltung, PHP Versionen, FTP-Benutzer, MySQL Datenbank, WebFTP, Backup, …
+- Domains: chapter-one-coffee.com AND chapter-one-berlin.com → folder /chapteronetwo ; norasmahelova.de (another site) → "/" (parent!).
+  Folders are relative to the web root; error path shows web root = /www (FTP view: /www/chapteronetwo). There is also an old /chapterone folder.
+  Domain target is editable per domain ("ändern") → can point the domain at a NEW folder = zero-downtime switch, instant rollback.
+- SSL-Verwaltung: no cert active. Let's Encrypt free (90 days, auto-renew) via "Bestellen". Paid 1-year cert also offered.
+- PHP Versionen: "/" and "/chapterone" on 8.2 (EOL 31.12.2026 per panel); 7.4 still selectable (EOL 2022). Static site needs no PHP.
+- FTP: server53.adminflex.de, port 21, explicit FTP over TLS (FTPS) REQUIRED. Main account root "/", plus 2 extra accounts (someone else has access).
+  WebFTP = webftp.adminflex.de, needs FTP credentials (Claude did not log in).
+- MySQL: DB commented "Chapter One" = the WordPress DB (phpMyAdmin link on MySQL page → Export for backup). Two other DBs belong to the other site.
+- Backup page: host "Backup-PC" server; shows its access password on screen (not recorded).
+- Recommended procedure given to user: back up DB → FTPS upload zip contents into NEW folder /www/chapteronecoffee (sibling of chapteronetwo)
+  → Domains: point chapter-one-coffee.com (+ chapter-one-berlin.com) to it → SSL: order Let's Encrypt → later add .htaccess http→https redirect.
