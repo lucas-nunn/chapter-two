@@ -214,3 +214,11 @@
   (C, recommended) upload docs/ static site to the same webspace (/www/chapteronetwo/) after backup + enable Let's Encrypt SSL — keeps domain,
   email and German hosting (AV-Vertrag with ispOne for Datenschutz §2); (D) point DNS to GitHub Pages, keep MX.
 - Claude cannot log in to the host (credentials are the owners'); can prepare an upload package + steps.
+
+## Upload package (2026-12-16)
+- chapter-one-site.zip at repo root (gitignored) = contents of docs/ minus .nojekyll. Unzip INTO the webspace docroot, not as a subfolder.
+- Docroot on ispOne/adminflex = /www/chapteronetwo/ (from the PHP error path). No public adminflex docs found; menu paths unknown.
+- Gotchas to tell owner: WordPress index.php beats index.html (Apache DirectoryIndex) and WP .htaccess rewrites everything to index.php
+  → both must be removed (after backup) or the old error keeps showing. Back up files + MySQL DB first.
+- Claude must not enter host/FTP passwords; user uploads (FTP client or panel file manager), or signs in to adminflex in the browser
+  pane so Claude can read the menus and point.
