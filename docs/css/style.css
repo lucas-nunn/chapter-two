@@ -1,6 +1,14 @@
 /* Chapter One — skeleton styles
    Black + brown. One serif for voice, one mono for facts. No framework. */
 
+/* ===== FEATURE FLAG: SHOP (signup "Stay caffeinated" + bean photos) — currently OFF =====
+   Hides the whole #shop section and its "Shop" menu link on every page.
+   To turn the shop back ON: delete this block, then bump ?v= on the css link in all three HTML files.
+   (Before that, connect the signup form to a newsletter service — see wiki/todo.md.) */
+#shop,
+.bar__nav a[href$="#shop"] { display: none !important; }
+/* ===== end feature flag ===== */
+
 /* Cormorant Garamond, self-hosted (SIL OFL 1.1, see assets/fonts/OFL-LICENSE.txt).
    Self-hosting avoids sending visitor IPs to Google (LG München I, 3 O 17493/20). */
 @font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300; font-display: swap;
@@ -292,34 +300,14 @@ section[id] { scroll-margin-top: 6rem; }   /* anchor jumps land below the fixed 
   /* No film controls on phones (user decision). Reduced-motion users still get the still poster. */
   .bar__controls { display: none; }
 
-  /* Bottom tab bar: section links sit in the thumb zone.
-     Fixed child of the fixed header is fine: .bar has no transform/filter, so this pins to the viewport. */
-  .bar__nav {
-    position: fixed; left: 0; right: 0; bottom: 0;
-    margin: 0; gap: 0;
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    background: rgba(13,11,9,.96);
-    border-top: 1px solid var(--brown);
-    padding-bottom: env(safe-area-inset-bottom);          /* iPhone home-indicator area */
-    transform: translateZ(0);                              /* own compositor layer: stays put while the browser UI animates */
-  }
-  .bar__nav a {
-    position: relative;
-    display: flex; align-items: center; justify-content: center;
-    min-height: 3.25rem;                                     /* ≥ 44px tap target (WCAG 2.5.5, Apple HIG) */
-    font-size: 0.8rem;
-  }
-  .bar__nav a + a { border-left: 1px solid var(--brown); }
-  .bar__nav a[aria-current]::after {                         /* copper marker on the current section */
-    content: ""; position: absolute; left: 30%; right: 30%; top: -1px;
-    height: 2px; background: var(--crema);
-  }
-
-  /* Keep content clear of the tab bar */
-  body { padding-bottom: calc(3.25rem + env(safe-area-inset-bottom)); }
-  .hero { padding-bottom: 2rem; min-height: calc(100svh - 3.25rem - env(safe-area-inset-bottom)); }
-  .hero__cue { display: none; }                               /* the tab bar does this job on phones */
+  /* No section menu on phones (user decision): the page is short enough to just scroll. */
+  .bar__nav { display: none; }
   section[id] { scroll-margin-top: 4.5rem; }
+
+  /* No idle fade on phones (user decision): headline and tagline always stay visible. */
+  .hero.is-idle .hero__name,
+  .hero.is-idle .hero__title,
+  .hero.is-idle .hero__cue { opacity: 1; }
 
   /* Signup: button on its own row so the email field gets the full width */
   .notify__row { flex-direction: column; gap: 0.5rem; border: 0; }

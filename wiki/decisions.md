@@ -248,3 +248,16 @@
   all assets 200 with correct types, video Range → 206 (Safari OK), film plays, fonts load, no console errors.
 - REMAINING (user, in panel): Domains → chapter-one-coffee.com (+ chapter-one-berlin.com) "ändern" → /chapteronecoffee; then SSL-Verwaltung →
   Let's Encrypt "Bestellen"; then Claude adds .htaccess http→https redirect. Rollback = point domain back to /chapteronetwo.
+
+## Round 22 (2026-12-16) — shop off via feature flag; mobile simplified (user)
+- FEATURE FLAG "shop" = OFF: CSS block at top of style.css hides #shop (signup + 12 bean photos + Load more) and the
+  .bar__nav "#shop" link on all pages. Turn ON = delete that block + bump ?v=. Markup/JS untouched (dormant).
+  User chose to hide the photos too (not keep them as a "Beans" section). Turn on only after newsletter service is connected.
+  main.js nav highlight now ignores hidden sections (getClientRects) → Latest is "last" at page bottom.
+- Mobile (≤40rem): bottom tab bar REMOVED (.bar__nav display:none) — CONFLICT/UPDATE vs rounds 13/15/16 (tab bar, jank fix, sticky hover).
+  Body padding / hero min-height tweaks for the tab bar removed; "Visit ↓" cue visible again on phones.
+  Idle fade DISABLED on phones via CSS (is-idle keeps opacity 1); desktop keeps the fade.
+- Versions: style.css?v=13, main.js?v=13.
+- User asked for local first: committed, NOT pushed, NOT uploaded yet (standing auto-push paused for this change by explicit request).
+- Verified: 1280 → menu Visit/Latest, #shop hidden, Latest current at bottom, idle fade works; 390 → no nav/controls, cue shown,
+  idle class set but opacity 1, no overflow.

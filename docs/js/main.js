@@ -74,8 +74,9 @@
   const render = () => {
     // At the very bottom the last section may be too short to reach the middle band: mark it anyway.
     const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-    const current = atBottom ? sections[sections.length - 1]
-                             : sections.find(s => visible.has(s.id));   // first visible one in page order
+    const shown = sections.filter(s => s.getClientRects().length);    // skip sections hidden by a feature flag
+    const current = atBottom ? shown[shown.length - 1]
+                             : shown.find(s => visible.has(s.id));      // first visible one in page order
     links.forEach(a => a.removeAttribute('aria-current'));
     if (current) byId.get(current.id).setAttribute('aria-current', 'location');
   };
