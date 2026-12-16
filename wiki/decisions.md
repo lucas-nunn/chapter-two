@@ -281,3 +281,9 @@
 - 2026-12-16 deployed .htaccess + footer change (FTPS mirror: .htaccess new, index.html modified). Verified: http on all 4 hostnames → 301 → https://chapter-one-coffee.com (path kept, 1 hop, no loop);
   https apex 200 incl. CSS/video; browser: secure context, film plays, fonts load, no console errors. Site is LIVE at https://chapter-one-coffee.com.
 - Open: certs for www.chapter-one-coffee.com / chapter-one-berlin.com (user action in SSL-Verwaltung) → then optionally enable HSTS line in .htaccess.
+
+## Round 24 (2026-12-16) — Impressum owner details (user)
+- User gave: firm "Chapter One e.k" (written as "Chapter One e.K."; e.K. = eingetragener Kaufmann, sole trader in Handelsregister A),
+  Inhaber Björn Köpke, email bjoern@chapter-one-coffee.com (mailto link on both legal pages).
+- Impressum: "Vertreten durch" → "Inhaber"; MStV responsible = Björn Köpke; Registereintrag kept (e.K. ⇒ registered), number [HRA …] still todo.
+- Datenschutz controller filled. Draft banner kept until legal check + remaining placeholders.

@@ -1,5 +1,5 @@
 # Open items
-- Remaining placeholders: contact email, all [brackets] in impressum.html + datenschutz.html. (?review outlines them.)
+- Remaining placeholders (2026-12-16): Impressum HRA number (e.K. is always in Handelsregister, AG Charlottenburg), USt-IdNr (or delete section), film credit; Datenschutz hoster name+address, log retention days, newsletter provider. (?review outlines them.)
 - Better poster frame (current one: frame at 8 s, bright birdhouse on blue sky — too bright for the dark theme).
 - Alt video sources (WebM/AV1) + smaller mobile encode.
 - Legal drafts need owners' details + legal review (lawyer or e-recht24/IT-Recht Kanzlei check) before publishing.
@@ -13,4 +13,4 @@
 - Consider a 'Support us' GoFundMe link (cafe is fundraising) — ask user.
 - RESOLVE music licence for film soundtrack (Karsten Pflum tracks) or remove audio + Sound button.
 - Order Let's Encrypt certs for www.chapter-one-coffee.com (+ chapter-one-berlin.com) → then consider HSTS.
-- Fill [E-Mail-Adresse] in impressum.html + datenschutz.html; fill hoster in datenschutz.html (ispOne business GmbH) + owner details.
+- DONE 2026-12-16: owner details + email filled. Still: hoster in datenschutz.html (ispOne business GmbH, address unverified).
