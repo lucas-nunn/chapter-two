@@ -261,3 +261,5 @@
 - User asked for local first: committed, NOT pushed, NOT uploaded yet (standing auto-push paused for this change by explicit request).
 - Verified: 1280 → menu Visit/Latest, #shop hidden, Latest current at bottom, idle fade works; 390 → no nav/controls, cue shown,
   idle class set but opacity 1, no overflow.
+- Round 22 deployed 2026-12-16: pushed to GitHub (4fce80f) and FTPS mirror to www/chapteronecoffee/ (5 changed files: 3 HTML, style.css, main.js).
+  Server copies verified byte-identical to local; pages serve v=13. Domain still points at old folder until user switches it in Domains.
