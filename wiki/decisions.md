@@ -330,4 +330,9 @@
 - New tile 1 = DhIjBvrtHSv (19 Dec 2026, "Holidays Opening Times"): 23.12 8:00–16:30 · 24–27.12 closed · 28–30.12 8:00–18:00 · 31.12 8:00–16:30 · 01.01 closed.
 - GoFundMe tile (Dg7F6TtjY7I) moved to tile 2; oldest tile DgxONevjZdo (10 Dec, same appeal) dropped to keep 3. Tile 3 (ROA) unchanged.
 - post-1/post-2 image URLs carry ?v=2 because the files were replaced under the same names. BUMP when replacing again.
-- Swap tile 1 out after 1 Jan 2027. Visit section + JSON-LD still show regular hours only.
+- Swap tile 1 out after 1 Jan 2027.
+
+## Round 32 (2026-12-22) — holiday hours alert in Visit (user: "just add it to the visit section as a little alert")
+- .notice box between the Visit heading and the columns, same hours as Round 31. css ?v=16.
+- TEMPORARY: delete the .notice block in index.html after 1 Jan 2027 (keep the CSS for reuse).
+- JSON-LD deliberately unchanged (user wanted the Visit section only): still regular hours.

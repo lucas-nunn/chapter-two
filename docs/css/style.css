@@ -175,6 +175,19 @@ section[id] { scroll-margin-top: 6rem; }   /* anchor jumps land below the fixed 
 .hours tr + tr { border-top: 1px solid var(--brown); }
 .visit__links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; font: 0.95rem/1.5 var(--mono); }
 
+/* Small alert above the Visit columns (e.g. holiday hours): dates side by side, one per row on phones */
+.notice { border: 1px solid var(--crema); padding: 1rem 1.25rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.notice__list {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 1.5rem;
+  margin: 0.7rem 0 0; font: 0.85rem/1.5 var(--mono);
+}
+.notice__list dt { color: var(--paper-dim); }
+.notice__list dd { margin: 0; }
+@media (max-width: 40rem) {
+  .notice__list { display: grid; justify-content: stretch; gap: 0.35rem; }
+  .notice__list > div { display: flex; justify-content: space-between; gap: 1rem; }
+}
+
 /* Latest (hand-picked Instagram posts) */
 .panel__head--row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem; }
 .label-link { font: 0.85rem/1.4 var(--mono); }
