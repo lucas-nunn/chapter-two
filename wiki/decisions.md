@@ -325,3 +325,9 @@
 ## Round 30 (2026-12-16) — hero text on the right (user)
 - .hero: margin-left:auto + align-items:flex-end + text-align:right; .hero__cue align-self:flex-end (cue moved with the text so the
   group stays together). css ?v=15. Verified 1280x800 and 390x844, no horizontal overflow. "For coffee's sake" upload confirmed live.
+
+## Round 31 (2026-12-22) — Latest: holiday opening times added (user supplied the post link)
+- New tile 1 = DhIjBvrtHSv (19 Dec 2026, "Holidays Opening Times"): 23.12 8:00–16:30 · 24–27.12 closed · 28–30.12 8:00–18:00 · 31.12 8:00–16:30 · 01.01 closed.
+- GoFundMe tile (Dg7F6TtjY7I) moved to tile 2; oldest tile DgxONevjZdo (10 Dec, same appeal) dropped to keep 3. Tile 3 (ROA) unchanged.
+- post-1/post-2 image URLs carry ?v=2 because the files were replaced under the same names. BUMP when replacing again.
+- Swap tile 1 out after 1 Jan 2027. Visit section + JSON-LD still show regular hours only.
